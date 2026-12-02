@@ -159,3 +159,40 @@ La tarifa de $35.018,10 COP por hora es un valor de referencia que resulta de di
 
 En consecuencia, el valor total estimado del proyecto es de *$1.750.905 COP*, correspondiente a un SMLMV de 2026. Las 50 horas representan el tiempo total de trabajo formativo del equipo y se distribuyen entre las actividades necesarias para completar el desarrollo del software Huellitas.
 
+## 8. Plan de versionado
+
+El avance del software se organiza en versiones progresivas a partir del cronograma del proyecto, tomando como referencia el *Día 0* al inicio del semestre y registrando los días acumulados en los que se consolidan los hitos clave hasta la entrega final y sustentación:
+
+| Versión | Día | Procedimiento relevante y avance del proyecto |
+| --- | :---: | --- |
+| *v0.1.0* | Día 7 | Conformación del equipo, elaboración de actas iniciales y organización del grupo y del repositorio en GitHub. |
+| *v0.2.0* | Día 28 | Análisis del problema y contexto, identificación y especificación de requisitos, documentación inicial, reporte de visión, licencia y plan de proyecto. |
+| *v0.3.0* | Día 49 | Definición del logo e identidad del proyecto, consolidación de la primera entrega y revisión de observaciones. |
+| *v0.4.0* | Día 63 | Diseño de la estructura del programa y archivos, e inicio del desarrollo del registro de PQRS. |
+| *v0.5.0* | Día 70 | Implementación de validaciones de datos y avance en el almacenamiento en archivos planos y generación de comprobantes. |
+| *v0.6.0* | Día 84 | Desarrollo de consultas y actualización de estados de las PQRS, junto con la construcción de estadísticas y seguimiento de plazos. |
+| *v0.7.0* | Día 91 | Integración de funcionalidades del sistema e inicio de pruebas generales y corrección de errores. |
+| *v0.8.0* | Día 105 | Cierre de pruebas generales, corrección de errores restantes y elaboración y revisión del manual y documentación final. |
+| *v1.0.0* | Día 112 | Versión final estable lista para entrega y sustentación en la Semana 16. |
+
+A medida que avanzan las fases, cada versión refleja el cierre de un bloque de trabajo del cronograma (planeación y primera entrega, módulos de lógica y archivos, pruebas, documentación y versión final).
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
