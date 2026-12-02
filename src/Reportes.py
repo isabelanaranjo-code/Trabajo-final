@@ -1,8 +1,8 @@
 # 1 estadistica obligatoria y 5 estadisticas adicionales
 from datetime import datetime
-import archivos
+import Archivos
 
-FORMATO_FECHA = archivos.FORMATO_FECHA
+FORMATO_FECHA = Archivos.FORMATO_FECHA
 
 
 def leer_fecha(texto):
@@ -21,7 +21,7 @@ def contar(registros, campo, valor):
 
 
 def estadisticas():
-    registros = archivos.todos_los_registros()
+    registros = Archivos.todos_los_registros()
     lineas = []
     lineas.append("=" * 55)
     lineas.append("ESTADISTICAS DE HUELLITAS".center(55))
@@ -57,7 +57,7 @@ def estadisticas():
     # 1. Cantidad de documentos por tipo
     lineas.append("")
     lineas.append("1. CANTIDAD POR TIPO DE PQRS")
-    for tipo in archivos.TIPOS:
+    for tipo in Archivos.TIPOS:
         lineas.append(tipo + ": " + str(contar(registros, "tipo_solicitud", tipo)))
 
     # 2. Solicitudes relacionadas con perros y gatos
@@ -107,5 +107,5 @@ def estadisticas():
     lineas.append("TOTAL DE REGISTROS: " + str(len(registros)))
 
     print("\n" + "\n".join(lineas))
-    nombre = archivos.guardar_texto("Estadisticas.txt", lineas)
+    nombre = Archivos.guardar_texto("Estadisticas.txt", lineas)
     print("\nReporte exportado en data/" + nombre)
