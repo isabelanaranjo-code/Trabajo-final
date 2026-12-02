@@ -159,25 +159,21 @@ La tarifa de $35.018,10 COP por hora es un valor de referencia que resulta de di
 
 En consecuencia, el valor total estimado del proyecto es de *$1.750.905 COP*, correspondiente a un SMLMV de 2026. Las 50 horas representan el tiempo total de trabajo formativo del equipo y se distribuyen entre las actividades necesarias para completar el desarrollo del software Huellitas.
 
+
 ## 8. Plan de versionado
 
-El avance del software se organiza en versiones progresivas a partir del cronograma del proyecto, tomando como referencia el *Día 0* al inicio del semestre y registrando los días acumulados en los que se consolidan los hitos clave hasta la entrega final y sustentación:
+El plan de versionado detalla la evolución técnica del software desde el inicio de su construcción hasta su entrega final y sustentación, registrando los días acumulados desde el comienzo del proyecto y argumentando qué funcionalidades y decisiones del sistema se consolidan en cada versión:
 
-| Versión | Día | Procedimiento relevante y avance del proyecto |
+| Versión | Día | Avance y argumentación técnica del software |
 | --- | :---: | --- |
-| *v0.1.0* | Día 7 | Conformación del equipo, elaboración de actas iniciales y organización del grupo y del repositorio en GitHub. |
-| *v0.2.0* | Día 28 | Análisis del problema y contexto, identificación y especificación de requisitos, documentación inicial, reporte de visión, licencia y plan de proyecto. |
-| *v0.3.0* | Día 49 | Definición del logo e identidad del proyecto, consolidación de la primera entrega y revisión de observaciones. |
-| *v0.4.0* | Día 63 | Diseño de la estructura del programa y archivos, e inicio del desarrollo del registro de PQRS. |
-| *v0.5.0* | Día 70 | Implementación de validaciones de datos y avance en el almacenamiento en archivos planos y generación de comprobantes. |
-| *v0.6.0* | Día 84 | Desarrollo de consultas y actualización de estados de las PQRS, junto con la construcción de estadísticas y seguimiento de plazos. |
-| *v0.7.0* | Día 91 | Integración de funcionalidades del sistema e inicio de pruebas generales y corrección de errores. |
-| *v0.8.0* | Día 105 | Cierre de pruebas generales, corrección de errores restantes y elaboración y revisión del manual y documentación final. |
-| *v1.0.0* | Día 112 | Versión final estable lista para entrega y sustentación en la Semana 16. |
+| **v0.1.0** | Día 56 | Definición de la arquitectura modular del programa y estructura base en consola, organizando el flujo de registro de PQRS y los datos requeridos del solicitante, la solicitud, la mascota y el campus para evitar registros desordenados desde el inicio. |
+| **v0.2.0** | Día 70 | Implementación de `validaciones.py` para controlar formatos obligatorios, longitudes, fechas no futuras y flujo de estados (`Registrada` -> `En proceso` -> `Solucionada`), junto con `archivos.py` para separar la información en `Peticion.txt`, `Queja.txt`, `Reclamo.txt` y `Sugerencia.txt` con secuencias de ID independientes por archivo. |
+| **v0.3.0** | Día 84 | Construcción de la generación del comprobante/radicado en texto ASCII de 120 caracteres de ancho (mostrando `N/A` cuando no hay dirección y omitiendo la descripción extensa), el cálculo automático de la fecha máxima de respuesta (+30 días) y el módulo `reportes.py` con el promedio entero de días de respuesta y cinco estadísticas adicionales. |
+| **v0.4.0** | Día 95 | Integración de todos los módulos en el menú principal para garantizar la continuidad entre registro, consulta, actualización de estado y reportes, iniciando pruebas generales para detectar fallos de entrada, formato o lectura y escritura de archivos. |
+| **v0.5.0** | Día 108 | Cierre de las pruebas generales sobre casos límite y distintos tipos de PQRS, corrección de errores detectados y depuración del código para asegurar que el programa corra sin interrupciones antes de la entrega. |
+| **v1.0.0** | Día 118 | Versión final estable y verificada del software, lista para entrega y sustentación antes del cierre del semestre con toda la lógica del sistema revisada por el equipo. |
 
-A medida que avanzan las fases, cada versión refleja el cierre de un bloque de trabajo del cronograma (planeación y primera entrega, módulos de lógica y archivos, pruebas, documentación y versión final).
-
-
+Así cada versión explica no solo qué se hizo, sino qué problema técnico del gestor de PQRS resuelve en ese momento del desarrollo.
 
 
 
