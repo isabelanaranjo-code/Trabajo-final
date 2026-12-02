@@ -1,11 +1,11 @@
 from datetime import datetime, timedelta
-import validaciones
-import archivos
-import reportes
+import Validaciones
+import Archivos
+import Reportes
 
 # HUELLITAS GESTOR DE PQRS
 
-TIPOS = archivos.TIPOS
+TIPOS = Archivos.TIPOS
 DOCUMENTOS = ["CC", "TI", "CE", "PP", "NIT"]
 TELEFONOS = ["Celular", "Fijo", "Corporativo", "Otro"]
 CANALES = ["Presencial", "Correo electrónico", "Página web", "Teléfono", "Redes sociales", "Otro"]
@@ -21,7 +21,7 @@ CAMPUS = [
     "Campus Medellín - Casas Patrimoniales",
     "Campus Medellín - Edificio de Extensión"
 ]
-FORMATO_FECHA = archivos.FORMATO_FECHA
+FORMATO_FECHA = Archivos.FORMATO_FECHA
 
 
 def elegir(titulo, opciones):
@@ -50,26 +50,26 @@ def crear_solicitud(tipo, numero):
     print(("REGISTRAR " + tipo.upper()).center(55))
     print("=" * 55)
 
-    nombre = pedir_campo("Nombre completo: ", validaciones.nombre_valido,
+    nombre = pedir_campo("Nombre completo: ", Validaciones.nombre_valido,
                          "entre 3 y 100 caracteres, solo letras, espacios, apostrofes o guiones.")
     doc = DOCUMENTOS[elegir("Tipo de documento", DOCUMENTOS)]
-    numero_doc = pedir_campo("Numero de documento: ", validaciones.documento_valido,
+    numero_doc = pedir_campo("Numero de documento: ", Validaciones.documento_valido,
                              "debe contener entre 3 y 15 digitos, sin letras ni simbolos.")
     tipo_tel = TELEFONOS[elegir("Tipo de telefono", TELEFONOS)]
-    tel = pedir_campo("Telefono (10 digitos): ", validaciones.telefono_valido,
+    tel = pedir_campo("Telefono (10 digitos): ", Validaciones.telefono_valido,
                       "debe tener exactamente 10 digitos.")
-    correo = pedir_campo("Correo electronico: ", validaciones.correo_valido,
+    correo = pedir_campo("Correo electronico: ", Validaciones.correo_valido,
                          "ingresa un correo valido (ejemplo: persona@correo.com).")
     direccion = pedir_campo("Direccion (opcional, ENTER para omitir): ",
-                            validaciones.direccion_valida,
+                            Validaciones.direccion_valida,
                             "si se escribe, debe tener entre 5 y 200 caracteres y solo usar letras, numeros y # - / .")
 
     canal = CANALES[elegir("Canal de recepcion", CANALES)]
     print("\nEscribe una frase corta que resuma el motivo de tu solicitud.")
-    asunto = pedir_campo("Asunto (5 a 150 caracteres): ", validaciones.asunto_valido,
+    asunto = pedir_campo("Asunto (5 a 150 caracteres): ", Validaciones.asunto_valido,
                          "usa entre 5 y 150 caracteres y puntuacion basica.")
     print("\nExplica la situacion con detalle (20 a 2000 caracteres).")
-    descripcion = pedir_campo("Descripcion: ", validaciones.descripcion_valida,
+    descripcion = pedir_campo("Descripcion: ", Validaciones.descripcion_valida,
                               "se requieren entre 20 y 2000 caracteres.")
     mascota = MASCOTAS[elegir("Tipo de mascota", MASCOTAS)]
     campus = CAMPUS[elegir("Campus relacionado", CAMPUS)]
@@ -105,22 +105,22 @@ def registrar_pqrs():
     tipo = TIPOS[seleccion]
 
     while True:
-        registros = archivos.leer_registros(tipo)
-        numero = archivos.siguiente_id(registros)
+        registros = Archivos.leer_registros(tipo)
+        numero = Archivos.siguiente_id(registros)
 
         nuevo = crear_solicitud(tipo, numero)
-        if not validaciones.fecha_valida(nuevo["fecha_radicacion"]):
+        if not Validaciones.fecha_valida(nuevo["fecha_radicacion"]):
             print("La fecha de radicacion no es valida. La solicitud no se guardo.")
             return "menu"
 
         registros.append(nuevo)
-        archivos.guardar_registros(tipo, registros)
-        nombre_txt = archivos.guardar_radicado(nuevo)
+        Archivos.guardar_registros(tipo, registros)
+        nombre_txt = Archivos.guardar_radicado(nuevo)
         print("\nSOLICITUD REGISTRADA CORRECTAMENTE")
         print("Radicado:", tipo, str(numero).zfill(4))
         print("Fecha maxima de respuesta:", nuevo["fecha_maxima_respuesta"])
         print("Comprobante TXT: data/" + nombre_txt)
-        print(archivos.generar_radicado(nuevo))
+        print(Archivos.generar_radicado(nuevo))
 
         decision = elegir("¿QUE DESEAS HACER AHORA?", [
             "Registrar otra PQRS de tipo " + tipo, "Volver al menu principal", "Salir de Huellitas"
@@ -133,10 +133,10 @@ def registrar_pqrs():
 
 def pedir_radicado():
     tipo = TIPOS[elegir("TIPO DE PQRS", TIPOS)]
-    numero = pedir_campo("Numero de radicado: ", validaciones.solo_numeros,
+    numero = pedir_campo("Numero de radicado: ", Validaciones.solo_numeros,
                          "escribe un numero entero.")
-    registros = archivos.leer_registros(tipo)
-    registro = archivos.buscar_registro(registros, numero)
+    registros = Archivos.leer_registros(tipo)
+    registro = Archivos.buscar_registro(registros, numero)
     return tipo, registros, registro
 
 
@@ -150,7 +150,7 @@ def consultar_pqrs():
     if opcion == 0:
         print("\nSOLICITUDES ACTIVAS (Registrada o En proceso)")
         activos = 0
-        for registro in archivos.todos_los_registros():
+        for registro in Archivos.todos_los_registros():
             if registro["estado_peticion"] != "Solucionada":
                 print(registro["tipo_solicitud"], "#" + registro["id"], "-",
                       registro["estado_peticion"], "-", registro["asunto_titulo"],
@@ -165,7 +165,7 @@ def consultar_pqrs():
         if registro is None:
             print("No existe ese radicado de", tipo)
         else:
-            print("\n" + archivos.generar_radicado(registro))
+            print("\n" + Archivos.generar_radicado(registro))
 
     input("\nPresiona ENTER para volver al menu...")
 
@@ -189,8 +189,8 @@ def cambiar_estado():
         input("Presiona ENTER para volver al menu...")
         return
 
-    archivos.guardar_registros(tipo, registros)
-    archivos.guardar_radicado(registro)
+    Archivos.guardar_registros(tipo, registros)
+    Archivos.guardar_radicado(registro)
     print("Estado actualizado a:", registro["estado_peticion"])
     input("Presiona ENTER para volver al menu...")
 
@@ -219,7 +219,7 @@ while True:
         case "3":
             cambiar_estado()
         case "4":
-            reportes.estadisticas()
+            Reportes.estadisticas()
             input("\nPresiona ENTER para volver al menu...")
         case "5":
             break
