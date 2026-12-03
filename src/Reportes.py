@@ -85,7 +85,7 @@ def estadisticas():
         fecha = leer_fecha(registro["fecha_radicacion"])
         if fecha is not None and fecha == fecha_antigua:
             lineas.append(registro["tipo_solicitud"] + " #" + registro["id"]
-                          + " - " + registro["fecha_radicacion"])
+                            + " - " + registro["fecha_radicacion"])
 
     # 5. Registros activos proximos a vencer (0 a 5 dias calendario)
     lineas.append("")
@@ -98,7 +98,7 @@ def estadisticas():
             dias_restantes = (limite.date() - hoy).days
             if 0 <= dias_restantes <= 5:
                 lineas.append(registro["tipo_solicitud"] + " #" + registro["id"]
-                              + " - faltan " + str(dias_restantes) + " dias")
+                                + " - faltan " + str(dias_restantes) + " dias")
                 cantidad += 1
     if cantidad == 0:
         lineas.append("No hay solicitudes proximas a vencer.")
