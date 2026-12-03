@@ -51,15 +51,15 @@ def crear_solicitud(tipo, numero):
     print("=" * 55)
 
     nombre = pedir_campo("Nombre completo: ", Validaciones.nombre_valido,
-                         "entre 3 y 100 caracteres, solo letras, espacios, apostrofes o guiones.")
+                            "entre 3 y 100 caracteres, solo letras, espacios, apostrofes o guiones.")
     doc = DOCUMENTOS[elegir("Tipo de documento", DOCUMENTOS)]
     numero_doc = pedir_campo("Numero de documento: ", Validaciones.documento_valido,
-                             "debe contener entre 3 y 15 digitos, sin letras ni simbolos.")
+                                "debe contener entre 3 y 15 digitos, sin letras ni simbolos.")
     tipo_tel = TELEFONOS[elegir("Tipo de telefono", TELEFONOS)]
     tel = pedir_campo("Telefono (10 digitos): ", Validaciones.telefono_valido,
-                      "debe tener exactamente 10 digitos.")
+                        "debe tener exactamente 10 digitos.")
     correo = pedir_campo("Correo electronico: ", Validaciones.correo_valido,
-                         "ingresa un correo valido (ejemplo: persona@correo.com).")
+                            "ingresa un correo valido (ejemplo: persona@correo.com).")
     direccion = pedir_campo("Direccion (opcional, ENTER para omitir): ",
                             Validaciones.direccion_valida,
                             "si se escribe, debe tener entre 5 y 200 caracteres y solo usar letras, numeros y # - / .")
@@ -67,10 +67,10 @@ def crear_solicitud(tipo, numero):
     canal = CANALES[elegir("Canal de recepcion", CANALES)]
     print("\nEscribe una frase corta que resuma el motivo de tu solicitud.")
     asunto = pedir_campo("Asunto (5 a 150 caracteres): ", Validaciones.asunto_valido,
-                         "usa entre 5 y 150 caracteres y puntuacion basica.")
+                            "usa entre 5 y 150 caracteres y puntuacion basica.")
     print("\nExplica la situacion con detalle (20 a 2000 caracteres).")
     descripcion = pedir_campo("Descripcion: ", Validaciones.descripcion_valida,
-                              "se requieren entre 20 y 2000 caracteres.")
+                                "se requieren entre 20 y 2000 caracteres.")
     mascota = MASCOTAS[elegir("Tipo de mascota", MASCOTAS)]
     campus = CAMPUS[elegir("Campus relacionado", CAMPUS)]
 
@@ -134,7 +134,7 @@ def registrar_pqrs():
 def pedir_radicado():
     tipo = TIPOS[elegir("TIPO DE PQRS", TIPOS)]
     numero = pedir_campo("Numero de radicado: ", Validaciones.solo_numeros,
-                         "escribe un numero entero.")
+                            "escribe un numero entero.")
     registros = Archivos.leer_registros(tipo)
     registro = Archivos.buscar_registro(registros, numero)
     return tipo, registros, registro
@@ -153,8 +153,8 @@ def consultar_pqrs():
         for registro in Archivos.todos_los_registros():
             if registro["estado_peticion"] != "Solucionada":
                 print(registro["tipo_solicitud"], "#" + registro["id"], "-",
-                      registro["estado_peticion"], "-", registro["asunto_titulo"],
-                      "- vence:", registro["fecha_maxima_respuesta"])
+                        registro["estado_peticion"], "-", registro["asunto_titulo"],
+                        "- vence:", registro["fecha_maxima_respuesta"])
                 activos += 1
         if activos == 0:
             print("No hay PQRS activas.")
